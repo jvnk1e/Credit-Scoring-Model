@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Score Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Credit Score Prediction</h1>
+        <form id="uploadForm" method="POST" action="/predict" enctype="multipart/form-data">
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name" required>
+            
+            <label for="loan_amount">Loan Amount:</label>
+            <input type="number" name="loan_amount" id="loan_amount" required>
+
+            <label for="bank_statement">Bank Statement (CSV):</label>
+            <input type="file" name="bank_statement" id="bank_statement" accept=".csv" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>Prediction Result:</h2>
+            <p><strong>User Name:</strong> {{ result['User Name'] }}</p>
+            <p><strong>Loan Amount:</strong> {{ result['Loan Amount'] }}</p>
+            <p><strong>Average Balance:</strong> {{ result['Average Balance'] }}</p>
+            <p><strong>Predicted Credit Score:</strong> {{ result['Predicted Credit Score'] }}</p>
+            <p><strong>Loan Eligibility:</strong> {{ result['Loan Eligibility'] }}</p>
+          
+        </div>
+        {% elif error %}
+        <div class="result">
+            <h2>Error:</h2>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
